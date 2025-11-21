@@ -1,0 +1,56 @@
+<div *ngIf="product" class="min-h-screen bg-gray-100 flex items-center justify-center p-4">
+  <div class="bg-white rounded-2xl shadow-lg max-w-5xl w-full p-6 md:flex md:space-x-6">
+
+    <!-- Product Image -->
+    <div class="md:w-1/2 flex items-center justify-center">
+      <img 
+        [src]="product.images[0]" 
+        alt="{{ product.title }}" 
+        class="rounded-xl w-full h-auto object-cover shadow-md"
+      />
+    </div>
+
+    <!-- Product Details -->
+    <div class="md:w-1/2 mt-6 md:mt-0 flex flex-col justify-between">
+
+      <!-- Title & Description -->
+      <div>
+        <h1 class="text-3xl font-bold text-gray-900">{{ product.title }}</h1>
+        <p class="mt-3 text-gray-700">{{ product.description }}</p>
+      </div>
+
+      <!-- Price & Rating -->
+      <div class="mt-4">
+        <p class="text-2xl font-semibold text-gray-900">Price: ${{ product.price }}</p>
+        <p class="mt-2 flex items-center text-yellow-500">
+          <span *ngFor="let star of [1,2,3,4,5]; let i = index">
+            <svg *ngIf="i < product.rating" class="w-5 h-5 fill-current text-yellow-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+              <polygon points="10,1 12,7 18,7 13,11 15,17 10,13 5,17 7,11 2,7 8,7"/>
+            </svg>
+            <svg *ngIf="i >= product.rating" class="w-5 h-5 fill-current text-gray-300" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
+              <polygon points="10,1 12,7 18,7 13,11 15,17 10,13 5,17 7,11 2,7 8,7"/>
+            </svg>
+          </span>
+          <span class="ml-2 text-gray-600">{{ product.rating }} / 5</span>
+        </p>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="mt-6 flex space-x-4">
+        <button 
+          class="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition"
+        >
+          Add to Cart
+        </button>
+
+        <button 
+          
+          class="px-5 py-2 bg-gray-300 hover:bg-gray-400 text-gray-900 rounded-lg font-medium transition"
+        >
+          Go Back
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
